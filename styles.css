@@ -1,0 +1,226 @@
+:root {
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --hover-bg: #e9ecef;
+    --primary: #007bff;
+    --secondary: #6c757d;
+    --user-msg-bg: #007bff;
+    --bot-msg-bg: #e9ecef;
+    --shadow: rgba(0, 0, 0, 0.15);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --bg-color: #181a1b;
+    --text-color: #f8f9fa;
+    --card-bg: #242526;
+    --hover-bg: #333;
+    --primary: #0d6efd;
+    --secondary: #adb5bd;
+    --user-msg-bg: #0d6efd;
+    --bot-msg-bg: #2e2f30;
+    --shadow: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== BODY & GENERAL ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.chatbot-header .btn {
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.chatbot-header .btn:hover {
+    transform: scale(1.05);
+}
+
+.chatbot-card {
+    max-width: 850px;
+    border-radius: 15px;
+    background-color: var(--card-bg);
+    transition: background-color 0.4s ease;
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+.chat-window {
+    max-height: 450px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 10px;
+    background: var(--card-bg);
+    box-shadow: inset 0 0 10px var(--shadow);
+}
+
+/* ===== MESSAGES ===== */
+.bot-msg,
+.user-msg {
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    animation: fadeIn 0.5s ease-in-out;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.bot-msg:hover,
+.user-msg:hover {
+    transform: scale(1.02);
+}
+
+.bot-msg {
+    background: var(--bot-msg-bg);
+    align-self: flex-start;
+    color: var(--text-color);
+}
+
+.user-msg {
+    background: var(--user-msg-bg);
+    color: white;
+    align-self: flex-end;
+}
+
+.quote {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.error {
+    background-color: #ffc107;
+    color: #000;
+}
+
+/* ===== CHAT INPUT ===== */
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.chat-input {
+    border-radius: 12px;
+    resize: none;
+    transition: box-shadow 0.2s ease;
+}
+
+.chat-input:hover,
+.chat-input:focus {
+    box-shadow: 0 0 0 2px var(--primary);
+}
+
+.send-btn {
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.send-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* ===== MODAL GENERAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s;
+}
+
+/* ===== SETTINGS MODAL STYLING ===== */
+.settings-section h6 {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--hover-bg);
+    padding-bottom: 5px;
+}
+
+.settings-section .btn {
+    margin-top: 5px;
+}
+
+.form-control-color {
+    width: 100%;
+    height: 35px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+}
+
+.form-check-label {
+    margin-left: 5px;
+}
+
+.modal-content {
+    max-width: 450px;
+    width: 100%;
+    border-radius: 15px;
+    padding: 20px 25px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    text-align: left;
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+/* Right-corner settings modal */
+.modal-right {
+    position: fixed;
+    top: 60px;
+    /* distance from top */
+    right: 20px;
+    /* distance from right edge */
+    width: 300px;
+    /* adjust width */
+    max-height: 80vh;
+    /* maximum height */
+    overflow-y: auto;
+    /* scroll if content is too long */
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1050;
+    display: none;
+    /* hide by default */
+    padding: 20px;
+}
+
+.modal-right.show {
+    display: block;
+}
+
+/* Optional: smooth transition */
+.modal-right {
+    transition: all 0.3s ease;
+}
+
+
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Health Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card p-4 shadow" style="width: 350px;">
+        <h3 class="text-center mb-3">🩺 Health Chatbot</h3>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/login">
+            <input type="text" name="username" class="form-control mb-2" placeholder="Username" autocomplete="off"
+                required>
+            <input type="password" name="password" class="form-control mb-2" placeholder="Password" autocomplete="off"
+                required>
+            <button type="submit" class="btn btn-primary w-100 mb-2">Login</button>
+        </form>
+        <div class="text-center">
+            <small>First time? <a href="/signup">Sign Up</a></small>
+        </div>
+    </div>
+    <!-- Force clear on load -->
+    <script>
+        window.onload = function () {
+            document.querySelector('input[name="username"]').value = "";
+            document.querySelector('input[name="password"]').value = "";
+        };
+    </script>
+</body>
+
+</html>

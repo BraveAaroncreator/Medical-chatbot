@@ -1,0 +1,7 @@
+Flask==2.3.2
+pandas
+numpy
+scikit-learn
+Flask-SQLAlchemy
+Werkzeug
+
